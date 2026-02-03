@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Money Management Saham</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button class="active" data-tab="homeTab">Home</button>
+  <button data-tab="transaksiTab">Transaksi</button>
+</div>
+
+<!-- TAB HOME -->
+<div id="homeTab" class="tab-content">
+  <div class="modal-box">
+    <div class="modal-content">
+      <div class="label">MODAL SAAT INI</div>
+      <h2 id="modal">Rp 500.000</h2>
+      <div id="digitalClock"></div>
+    </div>
+    <div class="stats">
+      <div>Total Profit<br><span id="totalProfit">Rp 0</span></div>
+      <div>Win Rate<br><span id="winRate">0%</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Statistik Trader</h3>
+    <div class="pro-stats">
+      <div>Total Trade <span id="stTrade">0</span></div>
+      <div>Win / Loss <span id="stWinLoss">0 / 0</span></div>
+      <div>Avg Win <span id="stAvgWin">Rp 0</span></div>
+      <div>Avg Loss <span id="stAvgLoss">Rp 0</span></div>
+      <div>Expectancy <span id="stExpect">Rp 0</span></div>
+      <div>Profit Factor <span id="stPF">0</span></div>
+      <div>Max Drawdown <span id="stDD">Rp 0 (0%)</span></div>
+      <div>IHSG <span id="stIHSG">7000</span> (<span id="stIHSGPercent">0.00%</span>)</div>
+    </div>
+  </div>
+
+  <!-- BAR CHART -->
+  <div class="card">
+    <h3>Profit / Loss Chart</h3>
+    <canvas id="profitChart" height="200"></canvas>
+  </div>
+</div>
+
+<!-- TAB TRANSAKSI -->
+<div id="transaksiTab" class="tab-content" style="display:none;">
+  <div class="card">
+    <h3>Input Transaksi</h3>
+    <input type="date" id="tgl">
+    <input type="text" id="saham" placeholder="Kode Saham">
+    <input type="number" id="buy" placeholder="Harga Buy">
+    <input type="number" id="sell" placeholder="Harga Sell">
+    <input type="number" id="lot" placeholder="Lot">
+
+    <div class="preview">
+      <div>Modal Dipakai <span id="pModal">-</span></div>
+      <div>Hasil <span id="pHasil">-</span></div>
+    </div>
+
+    <button id="addBtn">➕ ADD CATATAN</button>
+    <p id="warning"></p>
+  </div>
+
+  <input type="text" id="searchHistory" placeholder="🔍 Cari kode saham...">
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tanggal</th>
+          <th>Saham</th>
+          <th>Buy</th>
+          <th>Sell</th>
+          <th>Lot</th>
+          <th>Hasil</th>
+          <th>%</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+      <tbody id="history"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
